@@ -1,5 +1,7 @@
 On Login1
-
+```bash
+mkdir 4_deseq2
+```
 
 In ISAAC Open On Demand
 
