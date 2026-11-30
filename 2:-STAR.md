@@ -88,3 +88,7 @@ done
 ```bash
 multiqc .
 ```
+
+```bash
+scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/multiqc_report.html ~/Downloads
+```
