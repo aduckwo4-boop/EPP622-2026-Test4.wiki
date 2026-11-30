@@ -84,3 +84,7 @@ do
 
 done
 ```
+
+```bash
+multiqc .
+```
