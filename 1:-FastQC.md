@@ -34,3 +34,12 @@ fastqc --outdir ./fastqc_output -t 4 /lustre/isaac24/proj/UTK0505/module4_rnaseq
 # summarize with multiqc
 multiqc ./fastqc_output
 ```
+
+
+```bash
+scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/1_fastqc/multiqc_report.html ~/Downloads
+```
+
+### Results
+MultiQC report path and name: /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/1_fastqc/multiqc_report.html
+
