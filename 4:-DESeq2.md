@@ -19,9 +19,9 @@ library(EnhancedVolcano)
 library(ggpubr)
 library(pheatmap)
 
-# check wd and set if needed
+# checked and had to set wd
 getwd()
-setwd("/lustre/isaac24/proj/UTK0505/mstaton1/rnaseq/4_deseq2")
+setwd("/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/4_deseq2")
 
 ################################################################################
 # load counts, metadata, and create deseq objects
