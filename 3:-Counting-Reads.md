@@ -1,12 +1,19 @@
 ```bash
 conda activate rnaseq
 conda install subread
+
+#conda activate: activates the rnaseq environment
+#conda install: installs the subread package containing featureCounts
 ```
 ```bash
 cd /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq
 mkdir 3_featureCounts
 cd 3_featureCounts
 nano featureCounts.qsh
+
+#cd: changes to specified directory
+#mkdir: creates a new directory
+#nano: opens a text editor to create the featureCounts script
 ```
 
 ```bash
@@ -48,8 +55,31 @@ do
     -o ${SAMPLE}.counts.txt \
     $BAM
 done
+
+#SBATCH: specifies job resources and settings for SLURM
+#eval: initializes conda in the batch script
+#conda activate: activates the rnaseq environment
+#for BAM: loops through all BAM files from STAR alignment
+#do: begins the loop
+#SAMPLE: removes the directory path and BAM file suffix to get the sample name
+#echo: prints the BAM file path and sample name
+#featureCounts: counts reads assigned to annotated genomic features
+#-p: specifies paired-end sequencing data
+#-s 2: specifies reversely stranded sequencing data
+#-T 8: uses 8 threads
+#-t gene: counts features annotated as genes
+#-g ID: groups features using the ID attribute
+#-F GTF: specifies the annotation file format
+#-a: specifies the gene annotation file
+#-o: specifies the output count file
+#$BAM: specifies the input BAM file
+#done: ends the loop
 ```
 
 ```bash
+sbatch featureCounts.qsh
 multiqc .
+
+#sbatch: submits the featureCounts script to SLURM
+#multiqc .: combines featureCounts summary reports in the current directory
 ```
