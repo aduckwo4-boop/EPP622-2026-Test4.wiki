@@ -3,6 +3,10 @@ cd /lustre/isaac24/proj/UTK0505/YOURUSERID/rnaseq/
 mkdir 2_star
 cd 2_star
 nano starindex.qsh
+
+#cd: changes to specified directory
+#mkdir: creates a new directory
+#nano: opens a text editor to create the STAR indexing script
 ```
 
 ```bash
@@ -35,11 +39,29 @@ STAR \
 --sjdbGTFtagExonParentGeneName locus_tag \
 --sjdbOverhang 149
 
+#SB​​ATCH: specifies job resources and settings for SLURM
+#eval: initializes conda in the batch script
+#conda activate: activates the rnaseq environment
+#mkdir -p: creates the STAR index directory if it does not exist
+#STAR: runs the STAR RNA-seq aligner
+#--runMode genomeGenerate: generates a reference genome index
+#--genomeDir: specifies where the genome index is saved
+#--genomeFastaFiles: specifies the reference genome FASTA file
+#--runThreadN: uses 8 threads
+#--genomeSAindexNbases: sets the length of the suffix array index strings
+#--sjdbGTFfile: specifies the gene annotation file
+#--sjdbGTFtagExonParentTranscript: identifies the transcript associated with each exon
+#--sjdbGTFtagExonParentGene: identifies the gene associated with each exon
+#--sjdbGTFtagExonParentGeneName: identifies the gene name attribute
+#--sjdbOverhang: sets the splice junction overhang length
 ```
 
 ```bash
 sbatch starindex.qsh
 nano mapping.qsh
+
+#sbatch: submits the STAR indexing script to SLURM
+#nano: opens a text editor to create the STAR mapping script
 ```
 
 ```bash
@@ -83,6 +105,26 @@ do
      --outTmpDir ./tmp_${SAMPLE}
 
 done
+
+#SB​​ATCH: specifies job resources and settings for SLURM
+#--mem=64G: requests 64 GB of memory
+#eval: initializes conda in the batch script
+#conda activate: activates the rnaseq environment
+#for R1: loops through all forward-read FASTQ files
+#do: begins the loop
+#R2: identifies the matching reverse-read FASTQ file
+#SAMPLE: removes the directory path and file extension to get the sample name
+#echo: prints the read file paths and sample name
+#STAR: aligns RNA-seq reads to the reference genome
+#--genomeDir: specifies the reference genome index
+#--readFilesIn: specifies the paired-end FASTQ files
+#--readFilesCommand zcat: decompresses FASTQ files during alignment
+#--outFileNamePrefix: sets the prefix for output files
+#--outSAMtype BAM SortedByCoordinate: outputs coordinate-sorted BAM files
+#--runThreadN: uses 8 threads
+#--outTmpDir: specifies a temporary directory for each sample
+#done: ends the loop
+#multiqc .: combines STAR alignment reports in the current directory
 ```
 
 ```bash
@@ -91,4 +133,7 @@ multiqc .
 
 ```bash
 scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/multiqc_report.html ~/Downloads
+
+#scp: copies the MultiQC report from ISAAC to the local computer
+#~/Downloads: saves the report in the Downloads folder
 ```
