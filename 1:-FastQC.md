@@ -69,21 +69,22 @@ Read trimming was not performed because the trimming was unnecessary for this da
 
 ### Results
 
-
-| Sample | Read | Total Sequences | GC Content | Average Read Length | Duplication | Failed Modules |
-|---|---|---|---|---|---|---|
-| Col_0h_rep1 | R1 | 26.0 M | 46% | 145 bp | 56.5% | 20% |
-| Col_0h_rep1 | R2 | 26.0 M | 46% | 144 bp | 67.9% | 10% |
-| Col_0h_rep2 | R1 | 26.4 M | 46% | 145 bp | 51.9% | 20% |
-| Col_0h_rep2 | R2 | 26.4 M | 46% | 144 bp | 68.7% | 10% |
-| Col_0h_rep3 | R1 | 24.9 M | 46% | 145 bp | 51.6% | 20% |
-| Col_0h_rep3 | R2 | 24.9 M | 46% | 144 bp | 67.8% | 10% |
-| Col_3h_rep1 | R1 | 26.9 M | 46% | 145 bp | 55.6% | 20% |
-| Col_3h_rep1 | R2 | 26.9 M | 46% | 144 bp | 67.5% | 10% |
-| Col_3h_rep2 | R1 | 28.5 M | 46% | 145 bp | 52.7% | 20% |
-| Col_3h_rep2 | R2 | 28.5 M | 46% | 145 bp | 69.1% | 10% |
-| Col_3h_rep3 | R1 | 25.1 M | 46% | 145 bp | 52.5% | 20% |
-| Col_3h_rep3 | R2 | 25.1 M | 46% | 144 bp | 67.6% | 10% |
-
 MultiQC report path and name: /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/1_fastqc/multiqc_report.html
 
+
+| Sample | Read | Dups (%) | GC (%) | Seqs (millions) |
+|---|---|---|---|---|
+| Col_0h_rep1 | R1 | 56.5 | 46.0 | 26.0 |
+| Col_0h_rep1 | R2 | 67.9 | 46.0 | 26.0 |
+| Col_0h_rep2 | R1 | 51.9 | 46.0 | 26.4 |
+| Col_0h_rep2 | R2 | 68.7 | 46.0 | 26.4 |
+| Col_0h_rep3 | R1 | 51.6 | 46.0 | 24.9 |
+| Col_0h_rep3 | R2 | 67.8 | 46.0 | 24.9 |
+| Col_3h_rep1 | R1 | 55.6 | 46.0 | 26.9 |
+| Col_3h_rep1 | R2 | 67.5 | 46.0 | 26.9 |
+| Col_3h_rep2 | R1 | 52.7 | 46.0 | 28.5 |
+| Col_3h_rep2 | R2 | 69.1 | 46.0 | 28.5 |
+| Col_3h_rep3 | R1 | 52.5 | 46.0 | 25.1 |
+| Col_3h_rep3 | R2 | 67.6 | 46.0 | 25.1 |
+
+The MultiQC results showed that all six samples had similar sequencing depths, ranging from approximately 24.9 to 28.5 million reads per FASTQ file. GC content was consistent at 46% across all samples. Sequence duplication ranged from 51.6% to 69.1%, with R2 consistently showing higher duplication than R1. This may be due to highly expressed genes producing repeated sequences, which is common in RNA-Seq data. Overall, the samples had relatively consistent sequencing characteristics, with no major differences between the 0h control and 3h cold-stressed groups based on these summary statistics.
