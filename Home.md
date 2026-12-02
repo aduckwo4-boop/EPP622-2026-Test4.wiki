@@ -1,6 +1,6 @@
 Welcome to the EPP622-2026-Test4 wiki!
 
-## EPP622 Test 4
+## EPP622 Test 4: RNASeq
 
 Your Name: Alexandra Duckworth
 
