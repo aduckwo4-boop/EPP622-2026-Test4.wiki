@@ -129,6 +129,12 @@ done
 ```
 
 ```bash
+sbatch mapping.qsh
+
+#sbatch: submits the script to SLURM
+```
+
+```bash
 multiqc .
 ```
 
@@ -140,7 +146,8 @@ scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2
 ```
 
 ### Results
-
+STAR BAM output directory:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/
+Example BAM output: /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/Col_0h_rep1.Aligned.sortedByCoord.out.bam
 STAR MultiQC Path:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/multiqc_report.html
 
 
