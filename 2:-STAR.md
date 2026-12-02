@@ -1,5 +1,5 @@
 ```bash
-cd /lustre/isaac24/proj/UTK0505/YOURUSERID/rnaseq/
+cd /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/
 mkdir 2_star
 cd 2_star
 nano starindex.qsh
