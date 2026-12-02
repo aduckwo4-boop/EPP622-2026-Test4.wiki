@@ -51,6 +51,12 @@ multiqc ./fastqc_output
 #multiqc: combines FastQC results into one summary report
 ```
 
+```bash
+sbatch fastqc.qsh
+
+#sbatch: submits the FastQC script to SLURM
+```
+
 
 ```bash
 scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/1_fastqc/multiqc_report.html ~/Downloads
@@ -58,7 +64,26 @@ scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/1
 #scp: copies the MultiQC report to the computer
 #~/Downloads: saves the report in the Downloads folder
 ```
+### Trimming
+Read trimming was not performed because the trimming was unnecessary for this dataset. Therefore, the raw sequencing reads were used for the subsequent STAR alignment. The raw read FastQC results were summarized using MultiQC.
 
 ### Results
+
+
+| Sample | Read | Total Sequences | GC Content | Average Read Length | Duplication | Failed Modules |
+|---|---|---|---|---|---|---|
+| Col_0h_rep1 | R1 | 26.0 M | 46% | 145 bp | 56.5% | 20% |
+| Col_0h_rep1 | R2 | 26.0 M | 46% | 144 bp | 67.9% | 10% |
+| Col_0h_rep2 | R1 | 26.4 M | 46% | 145 bp | 51.9% | 20% |
+| Col_0h_rep2 | R2 | 26.4 M | 46% | 144 bp | 68.7% | 10% |
+| Col_0h_rep3 | R1 | 24.9 M | 46% | 145 bp | 51.6% | 20% |
+| Col_0h_rep3 | R2 | 24.9 M | 46% | 144 bp | 67.8% | 10% |
+| Col_3h_rep1 | R1 | 26.9 M | 46% | 145 bp | 55.6% | 20% |
+| Col_3h_rep1 | R2 | 26.9 M | 46% | 144 bp | 67.5% | 10% |
+| Col_3h_rep2 | R1 | 28.5 M | 46% | 145 bp | 52.7% | 20% |
+| Col_3h_rep2 | R2 | 28.5 M | 46% | 145 bp | 69.1% | 10% |
+| Col_3h_rep3 | R1 | 25.1 M | 46% | 145 bp | 52.5% | 20% |
+| Col_3h_rep3 | R2 | 25.1 M | 46% | 144 bp | 67.6% | 10% |
+
 MultiQC report path and name: /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/1_fastqc/multiqc_report.html
 
