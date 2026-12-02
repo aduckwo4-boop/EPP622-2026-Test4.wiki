@@ -1,3 +1,4 @@
+### STAR
 ```bash
 cd /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/
 mkdir 2_star
@@ -137,3 +138,20 @@ scp aduckwo4@login1.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2
 #scp: copies the MultiQC report from ISAAC to the local computer
 #~/Downloads: saves the report in the Downloads folder
 ```
+
+### Results
+
+STAR MultiQC Path:/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/multiqc_report.html
+
+
+| Sample Name | Total reads | Aligned | Uniq aligned | Avg. mapped len | Annotated splices | Mismatch rate | Del rate | Del len | Ins rate | Ins len |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Col_0h_rep1 | 26.0M | 98.5% | 97.4% | 287.2bp | 25.2M | 0.2% | 0.0% | 1.5bp | 0.0% | 1.3bp |
+| Col_0h_rep2 | 26.4M | 98.4% | 97.3% | 287.7bp | 25.5M | 0.1% | 0.0% | 1.5bp | 0.0% | 1.3bp |
+| Col_0h_rep3 | 24.9M | 98.4% | 97.3% | 287.8bp | 24.0M | 0.2% | 0.0% | 1.5bp | 0.0% | 1.2bp |
+| Col_3h_rep1 | 26.9M | 98.4% | 97.3% | 287.1bp | 24.7M | 0.2% | 0.0% | 1.5bp | 0.0% | 1.2bp |
+| Col_3h_rep2 | 28.5M | 98.5% | 97.5% | 288.5bp | 26.5M | 0.2% | 0.0% | 1.5bp | 0.0% | 1.3bp |
+| Col_3h_rep3 | 25.1M | 98.4% | 97.3% | 287.5bp | 23.0M | 0.2% | 0.0% | 1.5bp | 0.0% | 1.3bp |
+
+The STAR alignment results showed consistently high mapping rates across all six samples. Approximately 98.4–98.5% of reads aligned to the Arabidopsis reference genome, with 97.3–97.5% aligning uniquely. The average mapped length ranged from 287.1 to 288.5 bp, and the number of annotated splices ranged from 23.0 to 26.5 million. Mismatch rates were low at 0.1–0.2%, while insertion and deletion rates were approximately 0.0% when rounded to one decimal place. Overall, the alignment statistics were similar between the 0h control and 3h cold-stressed samples, suggesting consistent alignment quality across treatments. These results indicate that the reads aligned well to the reference genome.
+
