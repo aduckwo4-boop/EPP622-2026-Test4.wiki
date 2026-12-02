@@ -1,3 +1,4 @@
+### Counting Reads
 ```bash
 conda activate rnaseq
 conda install subread
