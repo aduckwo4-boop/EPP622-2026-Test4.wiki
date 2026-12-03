@@ -33,7 +33,6 @@ nano featureCounts.qsh
 eval "$(conda shell.bash hook)"
 conda activate rnaseq
 
-# Run star on each of the sequence sets
 for BAM in /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/2_star/*bam
 do
 
@@ -51,7 +50,7 @@ do
     -T 8 \
     -t gene \
     -g ID \
-    -F GTF \
+    -F GFF \
     -a /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff \
     -o ${SAMPLE}.counts.txt \
     $BAM
@@ -84,3 +83,17 @@ multiqc .
 #sbatch: submits the featureCounts script to SLURM
 #multiqc .: combines featureCounts summary reports in the current directory
 ```
+### Results
+Path: /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/3_featureCounts/
+Example file: /lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/3_featureCounts/Col_0h_rep1..counts.txt
+
+| Sample | Assigned | Unassigned MultiMapping | Unassigned NoFeatures | Unassigned Ambiguity |
+|---|---|---|---|---|
+| Col_0h_rep1 | 50,121,985 | 1,423,029 | 296,437 | 143,334 |
+| Col_0h_rep2 | 50,917,433 | 1,428,510 | 293,529 | 148,351 |
+| Col_0h_rep3 | 47,976,867 | 1,371,563 | 264,180 | 134,022 |
+| Col_3h_rep1 | 51,823,262 | 1,431,592 | 382,630 | 144,229 |
+| Col_3h_rep2 | 54,961,394 | 1,433,007 | 407,537 | 149,958 |
+| Col_3h_rep3 | 48,247,435 | 1,418,732 | 362,385 | 132,741 |
+
+The featureCounts results showed that most reads were successfully assigned to annotated genes across all six samples. Assigned counts ranged from approximately 47 to 54 million, with most of the reads assigned. The largest unassigned category was MultiMapping, indicating reads that aligned to multiple genomic locations. Smaller numbers of reads were unassigned because they did not overlap annotated features (NoFeatures) or overlapped features ambiguously (Ambiguity). Assignment statistics were similar between the 0h control and 3h cold-stressed samples, suggesting consistent counting performance across treatments.
