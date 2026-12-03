@@ -279,3 +279,9 @@ KEGG Dot Plot: KEGG analysis identified enrichment of plant-pathogen interaction
 
 GSEA Enrichment Plots: The individual enrichment plots showed strong positive enrichment for cold acclimation, response to hypoxia, cellular response to hypoxia, and responses to decreased oxygen levels. Cold acclimation had a particularly high enrichment score of approximately 0.7, supporting increased expression of cold-response genes after 3 hours of cold exposure.
 
+<img width="1308" height="1390" alt="ath04626_20261203_171207" src="https://github.com/user-attachments/assets/c1261d06-77a5-4d12-b3c9-ab866dc05dac" />
+<img width="1095" height="1726" alt="ath04075_20261203_171210" src="https://github.com/user-attachments/assets/7b012525-6e6a-4f35-9b5e-55a4df11773c" />
+
+Plant-Pathogen Interaction (ath04626): The pathway diagram highlights genes involved in plant defense signaling, including calcium signaling, MAP kinase pathways, and transcriptional regulation. This suggests that cold exposure may influence genes shared between environmental stress responses and plant defense mechanisms.
+
+Plant Hormone Signal Transduction (ath04075): The diagram highlights genes involved in several hormone signaling pathways, including auxin, abscisic acid, ethylene, and jasmonic acid. These results suggest that cold exposure may affect hormonal regulation of plant growth and stress responses.
