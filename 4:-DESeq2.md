@@ -1,4 +1,4 @@
-On Login1
+On ISAAC Terminal
 ```bash
 mkdir 4_deseq2
 #mkdir: creates a new directory for DESeq2 analysis
@@ -234,3 +234,41 @@ rownames(res)[idx]
 #rownames: retrieves the gene ID of the selected point
 #idx: stores the index of the selected gene
 ```
+
+### Results
+DESeq2 Summary Table
+
+| Gene ID | baseMean | log2FoldChange | lfcSE | stat | pvalue | padj |
+|---|---|---|---|---|---|---|
+| gene-AT4G25470 | 16302.832 | 9.487003 | 0.22790144 | 41.62766 | 0 | 0 |
+| gene-AT1G11210 | 3600.185 | 7.407336 | 0.14243025 | 52.00676 | 0 | 0 |
+| gene-AT1G76650 | 3287.387 | 6.795399 | 0.12779128 | 53.17576 | 0 | 0 |
+| gene-AT5G37260 | 14588.909 | 6.015619 | 0.06467872 | 93.00769 | 0 | 0 |
+| gene-AT1G22570 | 2432.657 | 5.698948 | 0.11884530 | 47.95266 | 0 | 0 |
+| gene-AT1G27730 | 2691.111 | 5.546158 | 0.10966621 | 50.57308 | 0 | 0 |
+| gene-AT1G51090 | 2113.962 | 5.527017 | 0.12732336 | 43.40930 | 0 | 0 |
+| gene-AT1G07135 | 1614.146 | 5.491190 | 0.13293964 | 41.30589 | 0 | 0 |
+| gene-AT4G29780 | 4741.844 | 5.411149 | 0.09116326 | 59.35669 | 0 | 0 |
+| gene-AT5G20230 | 4272.075 | 5.229719 | 0.08700147 | 60.11070 | 0 | 0 |
+
+PCA
+<img width="1628" height="816" alt="B886D104-0C5D-4B4F-B164-EF3A6C988FED" src="https://github.com/user-attachments/assets/a1c4fc1e-b204-4b02-a793-ac15127934c3" />
+
+MA
+<img width="1380" height="812" alt="D835923A-7C3F-41EA-B428-79E773883E85" src="https://github.com/user-attachments/assets/d482d451-bf8b-4f12-b18b-7f26b89594ba" />
+
+Volcano Plot
+<img width="1386" height="1232" alt="7D8A7FA3-3F8F-40FA-8CD1-60D733D49EA4" src="https://github.com/user-attachments/assets/452acc09-6da5-4086-b6de-10aae667ea6d" />
+
+Heat Map
+<img width="1386" height="1232" alt="79D44635-F966-463A-BF6F-F80EE62E8A46" src="https://github.com/user-attachments/assets/49f26c1e-7bc6-4197-9d42-6fa5ae62007b" />
+
+**Differential Expression Table:** DESeq2 identified 8,131 significantly differentially expressed genes (adjusted p-value < 0.05), including 4,286 upregulated and 3,845 downregulated genes. The top 10 genes all showed strong positive log2 fold changes, indicating increased expression after 3 hours of cold exposure.
+
+**PCA Plot:** The 0h and 3h samples formed distinct clusters, with PC1 explaining 96% of the variation. This suggests that cold treatment was the primary source of variation, with no obvious outlier replicates.
+
+**MA Plot:** Most genes clustered near a log2 fold change of zero, while numerous genes showed significant positive or negative expression changes across a range of normalized counts.
+
+**Volcano Plot:** Genes exhibited both increased and decreased expression following cold exposure, with several showing large fold changes and strong statistical significance. The plot used a more stringent adjusted p-value cutoff (1e-100) than the main analysis.
+
+**Heatmap:** The top 20 differentially expressed genes clearly separated the 0h and 3h samples. Most showed higher expression after cold exposure, while AT1G04770 showed higher expression in the control samples.
