@@ -1,1 +1,9 @@
-Reflection
+### Reflection
+
+** Question 1: **
+
+** Question 2: ** STAR showed that approximately 97.3–97.5% of reads mapped uniquely, while total alignment was 98.4–98.5%. Therefore, approximately 0.9–1.2% mapped to multiple locations and 1.5–1.6% were unmapped. Uniquely mapped reads align to one genomic location, multimapped reads align to multiple locations, and unmapped reads cannot be aligned to the reference. These results indicate high mapping quality without obvious red flags. FeatureCounts assigned approximately 96.2–96.5% of counted reads to annotated features. Approximately 2.5–2.8% were unassigned due to multimapping, 0.5–0.7% due to no overlapping annotated feature, and 0.3% due to ambiguous assignment. Multimapping means a read aligns to multiple locations, NoFeatures means it does not overlap an annotated feature, and Ambiguity means it overlaps multiple features without a unique assignment. These percentages were consistent across samples, suggesting reliable counting performance.
+
+** Question 3: ** The PCA plot showed clear separation between the 0h and 3h treatments, with PC1 explaining 96% of the variation and PC2 explaining 3%. All three replicates grouped according to treatment, with no obvious outliers. In a real project, I would investigate any unusual replicate by reviewing sequencing quality, mapping statistics, sample preparation, and possible contamination or mislabeling. I would only remove a replicate with a justified technical reason because dropping samples reduces statistical power and can affect the reliability of differential expression results.
+
+** Question 4: ** The choice of genome annotation can influence which genes are identified as significantly differentially expressed. For example, an incomplete annotation may exclude certain exons or transcripts, causing reads to remain unassigned instead of contributing to a gene's count. This changes the estimated expression levels and could cause a gene to become significant or lose significance. Differences in how annotations represent alternative isoforms can also affect gene-level read counts.
