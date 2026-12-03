@@ -252,16 +252,16 @@ DESeq2 Summary Table
 | gene-AT5G20230 | 4272.075 | 5.229719 | 0.08700147 | 60.11070 | 0 | 0 |
 
 PCA
-<img width="1628" height="816" alt="B886D104-0C5D-4B4F-B164-EF3A6C988FED" src="https://github.com/user-attachments/assets/a1c4fc1e-b204-4b02-a793-ac15127934c3" />
+<img width="1000" height="500" alt="B886D104-0C5D-4B4F-B164-EF3A6C988FED" src="https://github.com/user-attachments/assets/a1c4fc1e-b204-4b02-a793-ac15127934c3" />
 
 MA
-<img width="1380" height="812" alt="D835923A-7C3F-41EA-B428-79E773883E85" src="https://github.com/user-attachments/assets/d482d451-bf8b-4f12-b18b-7f26b89594ba" />
+<img width="1000" height="500" alt="D835923A-7C3F-41EA-B428-79E773883E85" src="https://github.com/user-attachments/assets/d482d451-bf8b-4f12-b18b-7f26b89594ba" />
 
 Volcano Plot
-<img width="1386" height="1232" alt="7D8A7FA3-3F8F-40FA-8CD1-60D733D49EA4" src="https://github.com/user-attachments/assets/452acc09-6da5-4086-b6de-10aae667ea6d" />
+<img width="1000" height="500" alt="7D8A7FA3-3F8F-40FA-8CD1-60D733D49EA4" src="https://github.com/user-attachments/assets/452acc09-6da5-4086-b6de-10aae667ea6d" />
 
 Heat Map
-<img width="1386" height="1232" alt="79D44635-F966-463A-BF6F-F80EE62E8A46" src="https://github.com/user-attachments/assets/49f26c1e-7bc6-4197-9d42-6fa5ae62007b" />
+<img width="1000" height="500" alt="79D44635-F966-463A-BF6F-F80EE62E8A46" src="https://github.com/user-attachments/assets/49f26c1e-7bc6-4197-9d42-6fa5ae62007b" />
 
 **Differential Expression Table:** DESeq2 identified 8,131 significantly differentially expressed genes (adjusted p-value < 0.05), including 4,286 upregulated and 3,845 downregulated genes. The top 10 genes all showed strong positive log2 fold changes, indicating increased expression after 3 hours of cold exposure.
 
