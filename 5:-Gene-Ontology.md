@@ -270,6 +270,8 @@ pathview(gene.data  = gene_list,
 <img width="1000" height="500" alt="748A57B4-2163-4BA2-91F4-1A287430F4AD" src="https://github.com/user-attachments/assets/cb157531-1ded-4c37-ba16-22ab0c00f2a0" />
 <img width="1000" height="500" alt="602F4181-4E1E-4B3F-9C59-EA56F289436E" src="https://github.com/user-attachments/assets/102b927c-6331-4772-be49-51f783441188" />
 <img width="1000" height="500" alt="182894A8-6E94-44E6-9E0D-F58C510A36C1" src="https://github.com/user-attachments/assets/238269f2-e4d5-4a99-a74b-9c8afe54fd08" />
+<img width="1000" height="1000" alt="4973AC22-697F-47C1-B735-8B4677ABFD90" src="https://github.com/user-attachments/assets/16f6c808-146c-4c09-a774-231e526b314e" />
+
 
 GO Dot Plot: Gene Ontology analysis identified enrichment of cold acclimation, response to cold, hypoxia, oxygen-related stress responses, and circadian rhythm in the activated group. Glucosinolate biosynthesis, sulfur metabolism, and ribosome-related processes were enriched in the suppressed group.
 
