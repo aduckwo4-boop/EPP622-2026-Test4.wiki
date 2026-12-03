@@ -18,6 +18,8 @@ I chose Option 1 for Exam 4, which involves completing an RNA-Seq differential e
 cd /lustre/isaac24/proj/UTK0505/aduckwo4
 mkdir rnaseq
 cd rnaseq
+#cd: changes to specified directory
+#mkdir: creates a new directory
 ```
 
 ## Workflow
