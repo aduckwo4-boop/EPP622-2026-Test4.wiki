@@ -1,6 +1,7 @@
 On Login1
 ```bash
 mkdir 4_deseq2
+#mkdir: creates a new directory for DESeq2 analysis
 ```
 
 In ISAAC Open On Demand
@@ -23,15 +24,19 @@ library(pheatmap)
 getwd()
 setwd("/lustre/isaac24/proj/UTK0505/aduckwo4/rnaseq/4_deseq2")
 
-################################################################################
-# load counts, metadata, and create deseq objects
-################################################################################
+#.libPaths: specifies where R looks for installed packages
+#library: loads the packages needed for RNA-seq analysis and visualization
+#getwd: displays the current working directory
+#setwd: changes the working directory to the DESeq2 folder
+```
+Load counts, metadata, and create deseq objects
+```bash
 # Find our counts files
 count_files <- list.files("../3_featureCounts", pattern = "\\.counts\\.txt$",
                           full.names = TRUE)
 
 # derive clean sample names from file names (strip path + suffix)
-sample_names <- gsub("\\.counts\\.txt$", "", basename(count_files))
+sample_names <- sub("\\.+counts\\.txt$", "", basename(count_files))
 sample_names
 
 # featureCounts output format:
@@ -74,9 +79,31 @@ samples$replicate <- factor(samples$replicate)
 stopifnot(all(samples$sample_id == colnames(count_matrix)))
 samples
 
-################################################################################
-# build the DESeq2 object
-################################################################################
+#list.files: finds the featureCounts output files
+#full.names: includes the directory path for each file
+#basename: removes the directory path from filenames
+#gsub: removes the specified text from sample names
+#lapply: applies a function to each count file
+#read.table: imports the tab-delimited featureCounts files
+#header: indicates that the first non-comment line contains column names
+#row.names: uses gene IDs as row names
+#comment.char: skips lines beginning with #
+#check.names: preserves original column names
+#ncol: returns the number of columns
+#as.data.frame: combines the count columns into a data frame
+#colnames: assigns sample names to the columns
+#rownames: assigns gene IDs to the rows
+#as.integer: converts counts into integers
+#head: displays the first six rows
+#data.frame: creates the sample metadata table
+#sub: extracts treatment time and replicate numbers from sample names
+#factor: converts variables into categorical factors
+#levels: sets 0h as the reference treatment
+#stopifnot: checks that sample names match between metadata and count matrix
+```
+
+Build the DESeq2 object
+```bash
 dds <- DESeqDataSetFromMatrix(
   countData = count_matrix,
   colData   = samples,
@@ -87,10 +114,16 @@ dds <- DESeq(dds)
 # plot dispersion
 plotDispEsts(dds)
 # https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#dispersion-plot-and-fitting-alternatives
+#DESeqDataSetFromMatrix: creates a DESeq2 dataset from the count matrix and metadata
+#countData: specifies the raw gene count matrix
+#colData: specifies the sample metadata
+#design: identifies treatment time as the variable being tested
+#DESeq: performs normalization, dispersion estimation, and differential expression testing
+#plotDispEsts: plots gene dispersion estimates against mean normalized counts
+```
 
-################################################################################
-# summarize results
-################################################################################
+Summarize results
+```bash
 # our simple model lets us make a very simple results object
 res <- results(dds)
 
@@ -156,11 +189,36 @@ mat <- data.frame(mat)
 pheatmap(mat, cluster_rows=TRUE, show_rownames=TRUE,
          cluster_cols=TRUE)
 
-##-------------------
-## interactive plot
-## This crashed my R session on isaac, so leaving for the end in case it crashes again
-## Save any code or results before running!
-##-------------------
+#results: extracts differential expression results from the DESeq2 model
+#head: displays the first six rows of results
+#summary: summarizes differential expression results
+#order: sorts genes by adjusted p-value and absolute log2 fold change
+#abs: calculates the absolute value of log2 fold change
+#write.csv: saves results as a CSV file
+#resultsNames: displays the available model coefficients
+#vst: performs variance stabilizing transformation
+#plotPCA: creates a PCA plot to examine sample clustering
+#alpha: specifies the adjusted p-value significance threshold
+#contrast: specifies which treatment groups are compared
+#plotMA: plots mean expression against log2 fold change
+#ylim: sets the vertical axis limits
+#which: identifies genes meeting the significance threshold
+#as.data.frame: converts significant results into a data frame
+#EnhancedVolcano: creates a volcano plot of differential expression
+#pCutoff: specifies the p-value cutoff used to highlight genes
+#FCcutoff: specifies the log2 fold change cutoff used to highlight genes
+#plotCounts: plots normalized expression counts for a selected gene
+#top_genes: selects the top 20 significant genes
+#assay: extracts transformed expression values from the DESeq2 object
+#rowMeans: calculates the mean expression for each gene
+#pheatmap: creates a heatmap of gene expression
+#cluster_rows: clusters genes based on expression patterns
+#show_rownames: displays gene IDs on the heatmap
+#cluster_cols: clusters samples based on expression patterns
+```
+
+Interactive Plot
+```bash
 plotMA(res_time, ylim=c(-12,12))
 
 # run this, then click on a point on the plot, be sure to hit "Finish" in the upper right of the plot
@@ -168,4 +226,11 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 
 # now see the gene name of that point
 rownames(res)[idx]
+
+#plotMA: creates an MA plot of differential expression results
+#identify: allows selection of individual points on a plot
+#baseMean: represents the mean normalized expression across samples
+#log2FoldChange: represents the change in expression between treatments
+#rownames: retrieves the gene ID of the selected point
+#idx: stores the index of the selected gene
 ```
